@@ -1,4 +1,4 @@
-# Sora 个人主页
+# Ares 个人主页
 
 用 Astro、TypeScript 和原生 CSS 构建的四语静态主页。首屏展示全屏壁纸和座右铭，下滑或点击箭头即可查看简介与作品链接。语言菜单和锚点在禁用 JavaScript 时也能使用。
 
@@ -36,7 +36,7 @@ npm run dev
 
 ```html
 <h2>关于我</h2>
-<p>你好，我是 <strong>Sora</strong>，一名视觉设计师。</p>
+<p>你好，我是 <strong>Ares</strong>，一名视觉设计师。</p>
 <p>喜欢海风、摄影和插画。欢迎浏览我的 <a href="https://example.com/">作品集</a>。</p>
 ```
 

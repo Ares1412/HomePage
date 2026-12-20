@@ -9,7 +9,7 @@ interface SocialLink {
 }
 
 export const site = {
-  name: 'Sora',
+  name: 'Ares',
   copyright: 'Copyright © 2026 Ares. All rights reserved.',
   wallpaper,
   avatar,
