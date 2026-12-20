@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+---
+
+<div class="wallpaper" aria-hidden="true">
+  <Image src={site.wallpaper} alt="" priority
+    widths={[960, 1440, site.wallpaper.width]} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
+    format="webp" quality={88} />
+</div>
+
+<style>
+  .wallpaper {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #0e589c;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--wallpaper-position);
+  }
+  .wallpaper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #022e623d, transparent 25%, transparent 51%, #031f465c 100%),
+                radial-gradient(ellipse at 12% 86%, #00295552, transparent 40%);
+  }
+  @media (max-aspect-ratio: 1/1) {
+    img { object-position: var(--mobile-position); }
+    .wallpaper::after {
+      background: linear-gradient(180deg, #042f6470, transparent 24%, transparent 45%, #001e49a8 84%, #001e49ad);
+    }
+  }
+</style>

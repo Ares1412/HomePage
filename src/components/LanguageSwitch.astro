@@ -1,0 +1,86 @@
+---
+import { locales, localeUrl, messages, type Locale } from '../locales';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+
+<details class="languages">
+  <summary aria-label={t.selectLanguage + ' · ' + t.language}>
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+      <path d="M2 12h20" />
+    </svg>
+    {t.language}
+    <svg class="caret" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="m3 6 5 5 5-5" />
+    </svg>
+  </summary>
+  <nav aria-label={t.selectLanguage}>
+    {locales.map(code => (
+      <a href={localeUrl(code)} lang={code} hreflang={code}
+        aria-current={code === locale ? 'page' : undefined}>
+        {messages[code].language}
+        {code === locale && <span aria-hidden="true">✓</span>}
+      </a>
+    ))}
+  </nav>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.languages');
+  if (menu) {
+    document.addEventListener('click', event => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .languages { position: relative; font-size: .9rem; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    cursor: pointer;
+    padding: 0 1rem;
+    min-height: 44px;
+    list-style: none;
+    background: rgb(6 45 90 / 32%);
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: 2rem;
+    backdrop-filter: blur(14px);
+    transition: background .2s;
+  }
+  summary::-webkit-details-marker { display: none }
+  summary:hover, details[open] summary { background: rgb(6 45 90 / 58%); }
+  svg { fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; }
+  details[open] .caret { transform: rotate(180deg); }
+  nav {
+    position: absolute;
+    top: calc(100% + .65rem);
+    right: 0;
+    min-width: 9.5rem;
+    padding: .35rem;
+    border-radius: 1rem;
+    color: var(--ink);
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 8px 28px #08345933;
+  }
+  nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .7rem .85rem;
+    border-radius: .7rem;
+  }
+  nav a:hover, [aria-current] { color: var(--accent); background: var(--mist); }
+</style>
